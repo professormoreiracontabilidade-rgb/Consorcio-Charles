@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b4ea2" />
+  <title>Consórcio entre Amigos</title>
+  <style>
+    :root{
+      --azul:#0b4ea2;
+      --azul2:#1565c0;
+      --azul3:#eaf3ff;
+      --verde:#178a49;
+      --vermelho:#c62828;
+      --amarelo:#f2a900;
+      --cinza:#6b7280;
+      --fundo:#f5f7fb;
+      --branco:#fff;
+      --texto:#172033;
+      --sombra:0 10px 30px rgba(15, 34, 66, .12);
+      --raio:20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#dbeafe 0,#f5f7fb 230px);
+      color:var(--texto);
+      min-height:100vh;
+    }
+    button,input,select{font:inherit}
+    .app{max-width:760px;margin:auto;padding:0 14px 90px}
+    header{
+      padding:22px 6px 18px;
+      display:flex;justify-content:space-between;align-items:center;gap:10px;
+    }
+    .brand h1{margin:0;font-size:1.45rem}
+    .brand small{color:#44516a}
+    .pill{
+      background:var(--branco);border-radius:999px;padding:9px 13px;
+      box-shadow:var(--sombra);font-size:.9rem;font-weight:700;
+    }
+    .screen{display:none}
+    .screen.active{display:block;animation:fade .25s ease}
+    @keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .hero{
+      background:linear-gradient(135deg,var(--azul),var(--azul2));
+      color:white;border-radius:26px;padding:22px;box-shadow:var(--sombra);
+    }
+    .hero h2{margin:0 0 8px;font-size:1.45rem}
+    .hero p{margin:0;opacity:.9}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+    .stat{
+      background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);
+      padding:14px;border-radius:16px;
+    }
+    .stat strong{display:block;font-size:1.35rem;margin-top:4px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+    .menu-btn{
+      border:0;background:white;border-radius:20px;padding:22px 14px;
+      min-height:120px;box-shadow:var(--sombra);font-weight:700;color:var(--texto);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    }
+    .menu-btn .ico{font-size:2rem}
+    .card{
+      background:white;border-radius:var(--raio);padding:16px;margin:12px 0;
+      box-shadow:var(--sombra);
+    }
+    .section-head{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px;
+    }
+    .section-head h2{margin:0;font-size:1.25rem}
+    .btn{
+      border:0;border-radius:14px;padding:12px 15px;font-weight:700;cursor:pointer;
+    }
+    .btn-primary{background:var(--azul);color:white}
+    .btn-success{background:var(--verde);color:white}
+    .btn-danger{background:var(--vermelho);color:white}
+    .btn-light{background:#edf2f7;color:#24324a}
+    .btn-warning{background:var(--amarelo);color:#242424}
+    .btn-block{width:100%;padding:15px}
+    .participant{
+      display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;
+      padding:13px 0;border-bottom:1px solid #e8edf5;
+    }
+    .participant:last-child{border-bottom:0}
+    .num{
+      width:42px;height:42px;border-radius:50%;background:var(--azul3);
+      display:grid;place-items:center;font-weight:800;color:var(--azul);
+    }
+    .participant h3{margin:0 0 4px;font-size:1rem}
+    .meta{font-size:.83rem;color:var(--cinza)}
+    .badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+    .badge{font-size:.72rem;padding:6px 8px;border-radius:999px;font-weight:700}
+    .paid{background:#dcfce7;color:#166534}
+    .pending{background:#fee2e2;color:#991b1b}
+    .winner{background:#fff3cd;color:#7a5300}
+    .waiting{background:#e7eef8;color:#40516b}
+    .toggle{
+      width:50px;height:28px;border-radius:999px;border:0;background:#d4d9e2;
+      padding:3px;transition:.2s;
+    }
+    .toggle span{
+      display:block;width:22px;height:22px;background:white;border-radius:50%;
+      box-shadow:0 2px 6px rgba(0,0,0,.2);transition:.2s;
+    }
+    .toggle.on{background:var(--verde)}
+    .toggle.on span{transform:translateX(22px)}
+    label{font-size:.85rem;font-weight:700;color:#394760;display:block;margin-bottom:6px}
+    input,select{
+      width:100%;border:1px solid #d8dfeb;border-radius:13px;padding:13px;
+      background:white;color:var(--texto);outline:none;
+    }
+    input:focus,select:focus{border-color:var(--azul)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field{margin-bottom:12px}
+    .roulette{
+      text-align:center;padding:24px 12px;
+      background:radial-gradient(circle at top,#ffffff,#edf5ff);
+      border-radius:22px;border:2px dashed #9ec5f5;
+    }
+    .roulette .icon{font-size:4rem}
+    .winner-box{
+      text-align:center;background:linear-gradient(135deg,#fff5ce,#ffe28a);
+      border:2px solid #f0b429;border-radius:22px;padding:22px;margin-top:15px;
+    }
+    .winner-box h3{font-size:1.6rem;margin:8px 0}
+    .history-row{
+      display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;
+      border-bottom:1px solid #e8edf5;padding:12px 0;
+    }
+    .history-row:last-child{border-bottom:0}
+    .progress{height:12px;border-radius:999px;background:#e5eaf2;overflow:hidden}
+    .progress > div{height:100%;background:linear-gradient(90deg,var(--azul),#4aa3ff)}
+    .report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .report-box{padding:16px;border-radius:17px;background:#f4f7fb}
+    .report-box strong{display:block;font-size:1.35rem;margin-top:5px}
+    .bottom-nav{
+      position:fixed;left:50%;bottom:0;transform:translateX(-50%);
+      width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);
+      background:white;border-top:1px solid #dfe5ee;padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index:20;
+    }
+    .nav-btn{
+      border:0;background:transparent;color:#667085;font-size:.69rem;padding:5px;
+      display:flex;flex-direction:column;gap:3px;align-items:center;
+    }
+    .nav-btn span{font-size:1.2rem}
+    .nav-btn.active{color:var(--azul);font-weight:800}
+    .notice{
+      padding:12px;border-radius:14px;background:#eef6ff;color:#24476e;font-size:.88rem;
+      margin:10px 0;
+    }
+    .danger-note{background:#fff0f0;color:#8f2525}
+    .empty{text-align:center;color:#6b7280;padding:24px 10px}
+    .month-tabs{display:flex;gap:8px;overflow:auto;padding-bottom:6px}
+    .month-tab{
+      flex:0 0 auto;border:0;border-radius:999px;padding:9px 13px;background:#e8eef7;color:#40516b;font-weight:700
+    }
+    .month-tab.active{background:var(--azul);color:white}
+    .small{font-size:.8rem;color:#6b7280}
+    @media(max-width:480px){
+      .form-grid,.report-grid{grid-template-columns:1fr}
+      .participant{grid-template-columns:42px 1fr}
+      .participant .actions{grid-column:1/-1;display:flex;justify-content:flex-end}
+      .grid{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <h1 id="headerTitle">Consórcio entre Amigos</h1>
+      <small>Controle de 18 participantes</small>
+    </div>
+    <div class="pill" id="currentMonthPill">Mês 1</div>
+  </header>
+
+  <section id="home" class="screen active">
+    <div class="hero">
+      <h2 id="groupNameHome">Consórcio entre Amigos</h2>
+      <p>Acompanhe pagamentos, sorteios e contemplados.</p>
+      <div class="stats">
+        <div class="stat">Participantes<strong id="homeParticipants">18</strong></div>
+        <div class="stat">Pagaram no mês<strong id="homePaid">0</strong></div>
+        <div class="stat">Contemplados<strong id="homeWinners">0</strong></div>
+        <div class="stat">Faltam contemplar<strong id="homeRemaining">18</strong></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <button class="menu-btn" onclick="showScreen('participants')"><span class="ico">👥</span>Participantes</button>
+      <button class="menu-btn" onclick="showScreen('payments')"><span class="ico">💰</span>Pagamentos</button>
+      <button class="menu-btn" onclick="showScreen('draw')"><span class="ico">🎲</span>Sorteio</button>
+      <button class="menu-btn" onclick="showScreen('winners')"><span class="ico">🏆</span>Contemplados</button>
+      <button class="menu-btn" onclick="showScreen('reports')"><span class="ico">📊</span>Relatórios</button>
+      <button class="menu-btn" onclick="showScreen('settings')"><span class="ico">⚙️</span>Configurações</button>
+    </div>
+  </section>
+
+  <section id="participants" class="screen">
+    <div class="section-head"><h2>Participantes</h2><button class="btn btn-primary" onclick="saveParticipants()">Salvar nomes</button></div>
+    <div class="notice">Edite os nomes abaixo. Os dados ficam salvos neste aparelho.</div>
+    <div id="participantsList" class="card"></div>
+  </section>
+
+  <section id="payments" class="screen">
+    <div class="section-head"><h2>Pagamentos</h2><button class="btn btn-light" onclick="markAllPaid()">Marcar todos</button></div>
+    <div class="month-tabs" id="monthTabs"></div>
+    <div class="notice">Toque na chave para marcar ou desmarcar o pagamento do mês selecionado.</div>
+    <div id="paymentsList" class="card"></div>
+  </section>
+
+  <section id="draw" class="screen">
+    <div class="section-head"><h2>Sorteio mensal</h2></div>
+    <div class="roulette">
+      <div class="icon">🎲</div>
+      <h3 id="drawMonthTitle">Sorteio do Mês 1</h3>
+      <p id="eligibleInfo">Somente participantes pagos e ainda não contemplados entram no sorteio.</p>
+      <button class="btn btn-success btn-block" onclick="performDraw()">REALIZAR SORTEIO</button>
+    </div>
+    <div id="drawResult"></div>
+    <div class="notice danger-note">Atenção: depois de confirmado, o sorteio é registrado no histórico. Use o botão de desfazer somente em caso de erro.</div>
+  </section>
+
+  <section id="winners" class="screen">
+    <div class="section-head"><h2>Contemplados</h2></div>
+    <div id="winnersList" class="card"></div>
+  </section>
+
+  <section id="reports" class="screen">
+    <div class="section-head"><h2>Relatórios</h2></div>
+    <div class="card">
+      <div class="report-grid">
+        <div class="report-box">Valor da parcela<strong id="reportInstallment">R$ 0,00</strong></div>
+        <div class="report-box">Arrecadado no mês<strong id="reportCollected">R$ 0,00</strong></div>
+        <div class="report-box">Pagamentos<strong id="reportPaid">0 de 18</strong></div>
+        <div class="report-box">Pendentes<strong id="reportPending">18</strong></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Progresso do consórcio</h3>
+      <div class="progress"><div id="progressBar" style="width:0%"></div></div>
+      <p class="small" id="progressText">0 de 18 participantes contemplados.</p>
+    </div>
+    <div class="card">
+      <h3>Participantes pendentes no mês</h3>
+      <div id="pendingList"></div>
+    </div>
+    <div class="card">
+      <h3>Backup</h3>
+      <button class="btn btn-primary btn-block" onclick="exportBackup()">Exportar backup</button>
+      <div style="height:8px"></div>
+      <label for="backupFile" class="btn btn-light btn-block" style="text-align:center;cursor:pointer">Importar backup</label>
+      <input id="backupFile" type="file" accept=".json" style="display:none" onchange="importBackup(event)">
+    </div>
+  </section>
+
+  <section id="settings" class="screen">
+    <div class="section-head"><h2>Configurações</h2></div>
+    <div class="card">
+      <div class="field">
+        <label>Nome do grupo</label>
+        <input id="groupNameInput" value="Consórcio entre Amigos">
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Valor da parcela</label>
+          <input id="installmentInput" type="number" min="0" step="0.01" placeholder="Ex.: 200">
+        </div>
+        <div class="field">
+          <label>Mês atual</label>
+          <select id="currentMonthInput"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Data do próximo sorteio</label>
+        <input id="drawDateInput" type="date">
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveSettings()">Salvar configurações</button>
+    </div>
+    <div class="card">
+      <h3>Reiniciar aplicativo</h3>
+      <p class="small">Apaga nomes, pagamentos, contemplados e configurações salvas.</p>
+      <button class="btn btn-danger btn-block" onclick="resetApp()">APAGAR TODOS OS DADOS</button>
+    </div>
+  </section>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-target="home" onclick="showScreen('home')"><span>🏠</span>Início</button>
+  <button class="nav-btn" data-target="payments" onclick="showScreen('payments')"><span>💰</span>Pagamentos</button>
+  <button class="nav-btn" data-target="draw" onclick="showScreen('draw')"><span>🎲</span>Sorteio</button>
+  <button class="nav-btn" data-target="winners" onclick="showScreen('winners')"><span>🏆</span>Histórico</button>
+  <button class="nav-btn" data-target="settings" onclick="showScreen('settings')"><span>⚙️</span>Ajustes</button>
+</nav>
+
+<script>
+const TOTAL = 18;
+const STORAGE_KEY = 'consorcioAmigosV1';
+
+function defaultState(){
+  return {
+    groupName:'Consórcio entre Amigos',
+    installment:0,
+    currentMonth:1,
+    drawDate:'',
+    participants:Array.from({length:TOTAL},(_,i)=>({id:i+1,name:`Participante ${i+1}`})),
+    payments:{},
+    winners:[]
+  };
+}
+
+let state = loadState();
+let selectedPaymentMonth = state.currentMonth;
+
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultState();
+    const saved=JSON.parse(raw);
+    return {...defaultState(),...saved};
+  }catch(e){ return defaultState(); }
+}
+function persist(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); }
+function money(v){ return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+function monthLabel(m){ return `Mês ${m}`; }
+function getPayments(month){
+  if(!state.payments[month]) state.payments[month]={};
+  return state.payments[month];
+}
+function isWinner(id){ return state.winners.some(w=>w.participantId===id); }
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.target===id));
+  renderAll();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderAll(){
+  renderHeader();
+  renderHome();
+  renderParticipants();
+  renderMonthTabs();
+  renderPayments();
+  renderDraw();
+  renderWinners();
+  renderReports();
+  renderSettings();
+}
+
+function renderHeader(){
+  document.getElementById('headerTitle').textContent=state.groupName;
+  document.getElementById('currentMonthPill').textContent=monthLabel(state.currentMonth);
+}
+
+function renderHome(){
+  const paid=Object.values(getPayments(state.currentMonth)).filter(Boolean).length;
+  document.getElementById('groupNameHome').textContent=state.groupName;
+  document.getElementById('homeParticipants').textContent=TOTAL;
+  document.getElementById('homePaid').textContent=paid;
+  document.getElementById('homeWinners').textContent=state.winners.length;
+  document.getElementById('homeRemaining').textContent=TOTAL-state.winners.length;
+}
+
+function renderParticipants(){
+  const box=document.getElementById('participantsList');
+  box.innerHTML=state.participants.map((p,i)=>`
+    <div class="participant">
+      <div class="num">${String(i+1).padStart(2,'0')}</div>
+      <div>
+        <input aria-label="Nome do participante ${i+1}" data-participant-input="${p.id}" value="${escapeHtml(p.name)}">
+        <div class="meta">Cota ${String(i+1).padStart(2,'0')}</div>
+      </div>
+      <div class="badges">${isWinner(p.id)?'<span class="badge winner">🏆 Contemplado</span>':'<span class="badge waiting">Aguardando</span>'}</div>
+    </div>
+  `).join('');
+}
+
+function saveParticipants(){
+  document.querySelectorAll('[data-participant-input]').forEach(inp=>{
+    const id=Number(inp.dataset.participantInput);
+    const p=state.participants.find(x=>x.id===id);
+    p.name=inp.value.trim()||`Participante ${id}`;
+  });
+  persist(); renderAll(); alert('Nomes salvos com sucesso.');
+}
+
+function renderMonthTabs(){
+  const tabs=document.getElementById('monthTabs');
+  tabs.innerHTML=Array.from({length:TOTAL},(_,i)=>i+1).map(m=>`
+    <button class="month-tab ${m===selectedPaymentMonth?'active':''}" onclick="selectMonth(${m})">${monthLabel(m)}</button>
+  `).join('');
+}
+function selectMonth(m){ selectedPaymentMonth=m; renderMonthTabs(); renderPayments(); }
+
+function renderPayments(){
+  const box=document.getElementById('paymentsList');
+  const payments=getPayments(selectedPaymentMonth);
+  box.innerHTML=state.participants.map((p,i)=>{
+    const paid=!!payments[p.id];
+    return `
+      <div class="participant">
+        <div class="num">${String(i+1).padStart(2,'0')}</div>
+        <div>
+          <h3>${escapeHtml(p.name)}</h3>
+          <div class="meta">${paid?'Pagamento confirmado':'Pagamento pendente'}${isWinner(p.id)?' • já contemplado':''}</div>
+        </div>
+        <div class="actions">
+          <button class="toggle ${paid?'on':''}" onclick="togglePayment(${p.id})" aria-label="Alternar pagamento"><span></span></button>
+        </div>
+      </div>`;
+  }).join('');
+}
+function togglePayment(id){
+  const payments=getPayments(selectedPaymentMonth);
+  payments[id]=!payments[id];
+  persist(); renderAll();
+}
+function markAllPaid(){
+  if(!confirm(`Marcar todos como pagos no ${monthLabel(selectedPaymentMonth)}?`)) return;
+  const payments=getPayments(selectedPaymentMonth);
+  state.participants.forEach(p=>payments[p.id]=true);
+  persist(); renderAll();
+}
+
+function eligibleParticipants(){
+  const payments=getPayments(state.currentMonth);
+  return state.participants.filter(p=>payments[p.id] && !isWinner(p.id));
+}
+function renderDraw(){
+  const eligible=eligibleParticipants();
+  document.getElementById('drawMonthTitle').textContent=`Sorteio do ${monthLabel(state.currentMonth)}`;
+  document.getElementById('eligibleInfo').textContent=
+    `${eligible.length} participante(s) elegível(is): pagos e ainda não contemplados.`;
+  const winner=state.winners.find(w=>w.month===state.currentMonth);
+  const result=document.getElementById('drawResult');
+  if(winner){
+    const p=state.participants.find(x=>x.id===winner.participantId);
+    result.innerHTML=`<div class="winner-box"><div>🏆 CONTEMPLADO</div><h3>${escapeHtml(p?.name||'Participante')}</h3><p>${monthLabel(winner.month)} • ${new Date(winner.date).toLocaleDateString('pt-BR')}</p><button class="btn btn-danger" onclick="undoDraw(${winner.month})">Desfazer sorteio</button></div>`;
+  }else result.innerHTML='';
+}
+function performDraw(){
+  if(state.winners.some(w=>w.month===state.currentMonth)){
+    alert('Já existe um contemplado registrado para este mês.'); return;
+  }
+  const eligible=eligibleParticipants();
+  if(!eligible.length){
+    alert('Não há participantes elegíveis. Verifique os pagamentos e os contemplados.'); return;
+  }
+  if(!confirm(`Confirmar o sorteio entre ${eligible.length} participante(s) elegível(is)?`)) return;
+  let ticks=0;
+  const result=document.getElementById('drawResult');
+  const interval=setInterval(()=>{
+    const p=eligible[Math.floor(Math.random()*eligible.length)];
+    result.innerHTML=`<div class="winner-box"><div>Sorteando...</div><h3>${escapeHtml(p.name)}</h3></div>`;
+    ticks++;
+    if(ticks>=18){
+      clearInterval(interval);
+      const winner=eligible[Math.floor(Math.random()*eligible.length)];
+      state.winners.push({month:state.currentMonth,participantId:winner.id,date:new Date().toISOString()});
+      state.winners.sort((a,b)=>a.month-b.month);
+      persist(); renderAll();
+    }
+  },90);
+}
+function undoDraw(month){
+  if(!confirm('Deseja realmente desfazer o sorteio deste mês?')) return;
+  state.winners=state.winners.filter(w=>w.month!==month);
+  persist(); renderAll();
+}
+
+function renderWinners(){
+  const box=document.getElementById('winnersList');
+  if(!state.winners.length){ box.innerHTML='<div class="empty">Nenhum participante contemplado até o momento.</div>'; return; }
+  box.innerHTML=state.winners.map(w=>{
+    const p=state.participants.find(x=>x.id===w.participantId);
+    return `<div class="history-row"><div class="num">${w.month}</div><div><strong>${escapeHtml(p?.name||'Participante')}</strong><div class="meta">${new Date(w.date).toLocaleDateString('pt-BR')}</div></div><span class="badge winner">🏆 Contemplado</span></div>`;
+  }).join('');
+}
+
+function renderReports(){
+  const payments=getPayments(state.currentMonth);
+  const paid=state.participants.filter(p=>payments[p.id]).length;
+  const pending=TOTAL-paid;
+  document.getElementById('reportInstallment').textContent=money(state.installment);
+  document.getElementById('reportCollected').textContent=money(paid*Number(state.installment||0));
+  document.getElementById('reportPaid').textContent=`${paid} de ${TOTAL}`;
+  document.getElementById('reportPending').textContent=pending;
+  const pct=(state.winners.length/TOTAL)*100;
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('progressText').textContent=`${state.winners.length} de ${TOTAL} participantes contemplados.`;
+  const pendents=state.participants.filter(p=>!payments[p.id]);
+  document.getElementById('pendingList').innerHTML=pendents.length
+    ? pendents.map(p=>`<div class="participant"><div class="num">${p.id}</div><div><h3>${escapeHtml(p.name)}</h3><div class="meta">Pagamento pendente</div></div><span class="badge pending">Pendente</span></div>`).join('')
+    : '<div class="empty">Todos pagaram neste mês.</div>';
+}
+
+function renderSettings(){
+  document.getElementById('groupNameInput').value=state.groupName;
+  document.getElementById('installmentInput').value=state.installment||'';
+  document.getElementById('drawDateInput').value=state.drawDate||'';
+  const select=document.getElementById('currentMonthInput');
+  select.innerHTML=Array.from({length:TOTAL},(_,i)=>i+1).map(m=>`<option value="${m}" ${m===state.currentMonth?'selected':''}>${monthLabel(m)}</option>`).join('');
+}
+function saveSettings(){
+  state.groupName=document.getElementById('groupNameInput').value.trim()||'Consórcio entre Amigos';
+  state.installment=Number(document.getElementById('installmentInput').value||0);
+  state.currentMonth=Number(document.getElementById('currentMonthInput').value);
+  state.drawDate=document.getElementById('drawDateInput').value;
+  selectedPaymentMonth=state.currentMonth;
+  persist(); renderAll(); alert('Configurações salvas.');
+}
+
+function exportBackup(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`backup-consorcio-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+function importBackup(event){
+  const file=event.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(!data.participants || data.participants.length!==TOTAL) throw new Error();
+      state=data;
+      selectedPaymentMonth=state.currentMonth;
+      persist(); renderAll(); alert('Backup importado com sucesso.');
+    }catch(e){ alert('Arquivo de backup inválido.'); }
+  };
+  reader.readAsText(file);
+}
+function resetApp(){
+  if(!confirm('Esta ação apagará todos os dados. Deseja continuar?')) return;
+  if(!confirm('Confirma novamente a exclusão completa?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state=defaultState();
+  selectedPaymentMonth=1;
+  persist(); renderAll(); showScreen('home');
+}
+function escapeHtml(str){
+  return String(str??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+}
+
+renderAll();
+</script>
+</body>
+</html>
